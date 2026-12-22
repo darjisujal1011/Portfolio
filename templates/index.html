@@ -1,0 +1,495 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        Sujal Darji<span>.</span>
+    </div>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="#home">Home</a>
+        </li>
+
+        <li>
+            <a href="#about">About</a>
+        </li>
+
+        <li>
+            <a href="#skills">Skills</a>
+        </li>
+
+        <li>
+            <a href="#projects">Projects</a>
+        </li>
+
+        <li>
+            <a href="#contact">Contact</a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section id="home" class="hero">
+
+    <div class="hero-text">
+
+        <h3>
+            Hello  I'm
+        </h3>
+
+        <h1>
+            Sujal Darji
+        </h1>
+
+        <h2>
+            <span id="typing"></span>
+        </h2>
+
+        <p>
+            Passionate Computer Engineering student specializing in Full Stack Development, Python, Flask, JavaScript, and AI. I build modern, responsive, and user-friendly web applications that solve real-world problems through clean code and innovative solutions
+        </p>
+
+        <a href="#projects" class="btn">
+            View Projects
+        </a>
+
+    </div>
+
+
+    <div class="hero-image">
+
+        <img src="{{ url_for('static', filename='images/about.png', v='2') }}" alt="Sujal Darji">
+
+    </div>
+    <div class="scroll-down">
+
+<span></span>
+
+</div>
+
+
+</section>
+
+
+
+<!-- ABOUT SECTION -->
+
+    
+<section id="about" class="about">
+
+
+    <div class="about-image">
+
+       <img src="{{ url_for('static', filename='images/profile.png', v='3') }}" alt="Sujal Darji">
+
+    </div>
+
+
+    <div class="about-content">
+
+        <h4>
+            About Me
+        </h4>
+
+        <h2>
+            Who is Sujal Darji?
+        </h2>
+
+        <p>
+
+            Hi, I'm Sujal Darji, a Computer Engineering student with a strong passion for Full Stack Web Development and Artificial Intelligence. I enjoy transforming ideas into modern, scalable, and user-friendly applications using technologies like Python, Flask, JavaScript, HTML, CSS, and SQL. I continuously explore new technologies, improve my problem-solving skills, and love building projects that create real value. My goal is to become a professional Software Engineer and contribute to innovative products that make a meaningful impact.
+        </p>
+
+        <a href="{{ url_for('static', filename='resume/Sujal_N_Darji_CV.pdf') }}"
+           class="btn" target="_blank" rel="noopener">
+            <i class="fas fa-eye" aria-hidden="true"></i> View Resume
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- SKILLS SECTION -->
+
+<section id="skills" class="skills ">
+
+    <h4>
+        My Skills
+    </h4>
+
+        <div class="skills-stats">
+
+    <div class="stat-card">
+        <h3>6+</h3>
+        <p>Projects</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>9.0</h3>
+        <p>CGPI</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>10+</h3>
+        <p>Technologies</p>
+    </div>
+
+</div>
+
+    <h2>
+        Technologies I Use
+    </h2>
+
+
+
+    <div class="skill">
+
+        <p>
+            HTML / CSS
+        </p>
+
+        <div class="progress">
+
+            <span style="width:95%"></span>
+
+        </div>
+
+    </div>
+
+
+    <div class="skill">
+
+        <p>
+            JavaScript
+        </p>
+
+        <div class="progress">
+
+            <span style="width:85%"></span>
+
+        </div>
+
+    </div>
+
+
+    <div class="skill">
+
+        <p>
+            Python
+        </p>
+
+        <div class="progress">
+
+            <span style="width:92%"></span>
+
+        </div>
+
+    </div>
+
+
+    <div class="skill">
+
+        <p>
+            Flask
+        </p>
+
+        <div class="progress">
+
+            <span style="width:90%"></span>
+
+        </div>
+
+    </div>
+
+
+    <div class="skill">
+
+        <p>
+            SQLite / MySQL
+        </p>
+
+        <div class="progress">
+
+            <span style="width:80%"></span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- PROJECTS SECTION -->
+
+<section id="projects" class="projects reveal">
+
+
+    <h4>
+        My Work
+    </h4>
+
+
+    <h2>
+        Featured Projects
+    </h2>
+
+
+    <div class="project-grid">
+
+
+        {% for key, project in projects.items() %}
+
+
+        <div class="project-card">
+
+
+            <img
+
+                src="{{ url_for('static', filename=project.image) }}"
+
+                alt="{{ project.title }}"
+
+            >
+
+
+            <div class="project-content">
+
+
+                <h3>
+
+                    {{ project.title }}
+
+                </h3>
+
+
+                <p>
+
+                    {{ project.subtitle }}
+
+                </p>
+
+
+                <div class="tags">
+
+
+                    {% if project.tech %}
+
+
+                        {% for technology in project.tech %}
+
+                            <span>
+
+                                {{ technology }}
+
+                            </span>
+
+                        {% endfor %}
+
+
+                    {% endif %}
+
+
+                </div>
+
+
+                <div class="buttons">
+
+
+                    <a
+
+                        href="/project/{{ key }}"
+
+                        class="view-btn"
+
+                    >
+
+                        View Details →
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+    <!-- VIEW ALL PROJECTS BUTTON -->
+
+
+    <div class="view-all-container">
+
+
+        <a
+
+            href="/projects"
+
+            class="btn view-all-btn:center"
+
+        >
+
+        <p>View All Projects →</p>
+
+        </a>
+
+
+    </div>
+
+
+</section>
+
+
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact ">
+
+    <div class="contact-wrapper">
+
+        <!-- SLIDE 1 : MY INFORMATION -->
+
+        <div class="contact-slide contact-info">
+
+            <h4>Get In Touch</h4>
+
+            <h2>Contact Me</h2>
+
+            <p>
+                Feel free to contact me for any project,
+                collaboration or opportunity.
+            </p>
+
+            <div class="info">
+
+                <span>Email</span>
+                <strong>darjisujal1011@gmail.com</strong>
+
+            </div>
+
+            <div class="info">
+
+                <span>Phone</span>
+                <strong>+91 6356841104</strong>
+
+            </div>
+
+            <div class="info">
+
+                <span>Location</span>
+                <strong>Gandhinager,Gujarat, India</strong>
+
+            </div>
+
+            <!-- SOCIAL LINKS -->
+
+<div class="social-links">
+
+    <a
+        href="https://www.instagram.com/sujal_.1011"
+        target="_blank"
+        title="Instagram"
+    >
+        Instagram
+    </a>
+
+    <a
+        href="https://wa.me/916356841104"
+        target="_blank"
+        title="WhatsApp"
+    >
+        WhatsApp
+    </a>
+
+    <a
+        href="https://www.linkedin.com/in/sujal-darji-45a626372/"
+        target="_blank"
+        title="LinkedIn"
+    >
+        LinkedIn
+    </a>
+
+    <a
+        href="https://github.com/darjisujal1011"
+        target="_blank"
+        title="GitHub"
+    >
+        GitHub
+    </a>
+
+</div>
+
+        </div>
+
+
+        <!-- SLIDE 2 : CONTACT FORM -->
+
+        <div class="contact-slide contact-form">
+
+            <h2>Send Me a Message</h2>
+
+            <form id="whatsappContactForm">
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Your Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Your Email"
+                    required
+                >
+
+                <input
+                    type="text"
+                    name="subject"
+                    placeholder="Subject"
+                    required
+                >
+
+                <textarea
+                    name="message"
+                    placeholder="Your Message"
+                    rows="5"
+                    required
+                ></textarea>
+
+                <button type="submit">
+                    Send Message →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
