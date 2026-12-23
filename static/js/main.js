@@ -191,3 +191,58 @@ document.addEventListener("DOMContentLoaded", function () {
         window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     });
 });
+
+// =============================
+// Mobile Hamburger Navigation
+// =============================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuToggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    if (!menuToggle || !navLinks) return;
+
+    // Open / Close Menu
+    menuToggle.addEventListener("click", function () {
+
+        const isOpen = navLinks.classList.toggle("active");
+
+        menuToggle.classList.toggle("active", isOpen);
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+
+    });
+
+    // Close Menu After Clicking a Link
+    navLinks.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", function () {
+
+            navLinks.classList.remove("active");
+            menuToggle.classList.remove("active");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+        });
+
+    });
+
+    // Close Menu When Clicking Outside
+    document.addEventListener("click", function (event) {
+
+        if (
+            !menuToggle.contains(event.target) &&
+            !navLinks.contains(event.target)
+        ) {
+
+            navLinks.classList.remove("active");
+            menuToggle.classList.remove("active");
+
+            menuToggle.setAttribute("aria-expanded", "false");
+
+        }
+
+    });
+
+});
