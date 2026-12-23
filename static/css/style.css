@@ -1619,3 +1619,305 @@ top:24px;
     flex-wrap:wrap;
 
 }
+
+/* =====================================
+   COMPLETE MOBILE RESPONSIVE DESIGN
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* NAVBAR */
+
+    .navbar {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 15px;
+        position: sticky;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .nav-links {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+        padding: 0;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    /* HERO */
+
+    .hero {
+        width: 90%;
+        min-height: auto;
+        padding: 65px 0 50px;
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 35px;
+    }
+
+    .hero-text {
+        width: 100%;
+    }
+
+    .hero-text h1 {
+        font-size: clamp(36px, 9vw, 48px);
+    }
+
+    .hero-text h2 {
+        font-size: 22px;
+    }
+
+    .hero-text p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    .hero-image {
+        width: min(260px, 75vw);
+        height: min(260px, 75vw);
+    }
+
+    .hero-stats {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero-stats div {
+        padding: 15px;
+    }
+
+    .scroll-down {
+        display: none;
+    }
+
+    /* ABOUT */
+
+    .about {
+        width: 90%;
+        margin: 70px auto;
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .about-image img {
+        width: min(280px, 85vw);
+        max-width: 100%;
+    }
+
+    .about-content h2 {
+        font-size: 30px;
+    }
+
+    .about-content p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    /* SKILLS */
+
+    .skills {
+        width: 90%;
+        margin: 70px auto;
+    }
+
+    .skills h2 {
+        font-size: 29px;
+        margin-bottom: 35px;
+    }
+
+    .skill {
+        width: 100%;
+    }
+
+    .skills-stats {
+        gap: 12px;
+        margin: 30px 0 45px;
+    }
+
+    .stat-card {
+        width: calc(50% - 10px);
+        padding: 18px 10px;
+    }
+
+    .stat-card h3 {
+        font-size: 30px;
+    }
+
+    .stat-card p {
+        font-size: 14px;
+    }
+
+    /* PROJECTS */
+
+    .projects {
+        width: 90%;
+        margin: 70px auto;
+    }
+
+    .projects h2 {
+        font-size: 30px;
+        margin-bottom: 35px;
+    }
+
+    .project-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 25px;
+    }
+
+    .project-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .project-card img {
+        height: 200px;
+    }
+
+    .project-content {
+        padding: 20px;
+    }
+
+    .tags span {
+        font-size: 12px;
+        padding: 7px 12px;
+    }
+
+    .buttons {
+        flex-wrap: wrap;
+    }
+
+    .buttons a {
+        padding: 11px 18px;
+    }
+
+    .view-all-container {
+        margin-top: 35px;
+    }
+
+    /* CONTACT */
+
+    .contact {
+        padding: 65px 5%;
+    }
+
+    .contact-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .contact-slide {
+        min-width: 0;
+        min-height: auto;
+        padding: 25px 20px;
+    }
+
+    .contact-info h2 {
+        font-size: 30px;
+    }
+
+    .contact-form h2 {
+        font-size: 23px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    .contact-form button {
+        width: 100%;
+    }
+
+    .social-links {
+        gap: 10px;
+    }
+
+    .social-links a {
+        font-size: 13px;
+    }
+
+    /* OTHER PROJECT PAGES */
+
+    .project-hero {
+        min-height: auto;
+        padding: 120px 6% 60px;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .project-section {
+        width: 90%;
+        margin: 65px auto;
+    }
+
+    .project-section h2 {
+        font-size: 29px;
+    }
+
+    .project-section p {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .tech-grid,
+    .feature-grid,
+    .gallery {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .work {
+        padding: 70px 5%;
+    }
+
+    .work-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+/* SMALL MOBILE PHONES */
+
+@media screen and (max-width: 380px) {
+
+    .nav-links {
+        gap: 10px 14px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+
+    .hero-text h1 {
+        font-size: 34px;
+    }
+
+    .stat-card {
+        width: 100%;
+    }
+
+    .contact-slide {
+        padding: 22px 15px;
+    }
+
+}
