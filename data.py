@@ -18,7 +18,7 @@ projects = {
         "github":
         "https://github.com/darjisujal1011/FaceTrack-Attendance-System",
 
-        "demo": "#",
+        "demo": "https://facetrack-attendance-system-samh.onrender.com",
 
         "image":
         "projects/facetrack/dashboard.png",
